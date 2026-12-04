@@ -1,0 +1,45 @@
+{
+  "name": "Orca Server",
+  "slug": "orca-server",
+  "categories": [20],
+  "date_created": "2026-12-04",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 6768,
+  "documentation": "https://orca.dev/docs/remote-servers",
+  "website": "https://orca.dev",
+  "repository": "https://github.com/stablyai/orca",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://raw.githubusercontent.com/stablyai/orca/main/resources/build/icon.png",
+  "description": "Headless Orca runtime for hosting repositories, worktrees, terminals, and agent sessions that paired Orca clients can access.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/orca-server.sh",
+      "config_path": "/etc/default/orca-server",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Generate an access link from the container with runuser -u orca-server -- orca-ide pair --address <container-ip-or-hostname>.",
+      "type": "info"
+    },
+    {
+      "text": "Keep the service port on a trusted LAN or private network.",
+      "type": "warning"
+    }
+  ]
+}
